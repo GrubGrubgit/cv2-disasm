@@ -92,6 +92,8 @@ LABEL { NAME "entry_876A"; ADDR $876A; };
 LABEL { NAME "entry_8776"; ADDR $8776; };
 LABEL { NAME "entry_877A"; ADDR $877A; };
 LABEL { NAME "entry_8782"; ADDR $8782; };
+LABEL { NAME "entry_8787"; ADDR $8787; };
+LABEL { NAME "entry_8795"; ADDR $8795; };
 LABEL { NAME "entry_879D"; ADDR $879D; };
 LABEL { NAME "entry_87A2"; ADDR $87A2; };
 LABEL { NAME "entry_87BD"; ADDR $87BD; };
