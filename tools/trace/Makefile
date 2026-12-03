@@ -1,4 +1,4 @@
-all: ngtrace
+all: cv2trace
 
-ngtrace: ngtrace.c
-	cc -O2 -Wall -o ngtrace ngtrace.c
+cv2trace: cv2trace.c
+	cc -O2 -Wall -o cv2trace cv2trace.c
