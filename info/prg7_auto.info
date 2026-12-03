@@ -321,6 +321,7 @@ LABEL { NAME "entry_D470"; ADDR $D470; };
 LABEL { NAME "entry_D486"; ADDR $D486; };
 LABEL { NAME "entry_D48D"; ADDR $D48D; };
 LABEL { NAME "entry_D494"; ADDR $D494; };
+LABEL { NAME "entry_D4B3"; ADDR $D4B3; };
 LABEL { NAME "entry_D4EC"; ADDR $D4EC; };
 LABEL { NAME "entry_D4F7"; ADDR $D4F7; };
 LABEL { NAME "entry_D5D8"; ADDR $D5D8; };
