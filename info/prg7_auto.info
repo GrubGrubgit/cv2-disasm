@@ -515,6 +515,7 @@ LABEL { NAME "entry_E03B"; ADDR $E03B; };
 LABEL { NAME "entry_E04F"; ADDR $E04F; };
 LABEL { NAME "entry_E05B"; ADDR $E05B; };
 LABEL { NAME "entry_E066"; ADDR $E066; };
+LABEL { NAME "entry_E06B"; ADDR $E06B; };
 LABEL { NAME "entry_E076"; ADDR $E076; };
 LABEL { NAME "entry_E08C"; ADDR $E08C; };
 LABEL { NAME "entry_E096"; ADDR $E096; };
