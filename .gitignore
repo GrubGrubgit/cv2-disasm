@@ -1,0 +1,12 @@
+# Device-local ROM copies and binaries -- never committed (*.nes/*.bin/*.o).
+# Actual disassembly lives in asm/prgN.s (tracked); stray root .s still ignored.
+*.nes
+*.bin
+*.o
+/*.s
+*.lst
+build/
+roms/
+__pycache__/
+work-traces/
+tools/trace/ngtrace
