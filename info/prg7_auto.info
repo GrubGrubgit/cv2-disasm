@@ -885,6 +885,7 @@ LABEL { NAME "entry_F5DA"; ADDR $F5DA; };
 LABEL { NAME "entry_F5E7"; ADDR $F5E7; };
 LABEL { NAME "entry_F603"; ADDR $F603; };
 LABEL { NAME "entry_F604"; ADDR $F604; };
+LABEL { NAME "entry_F605"; ADDR $F605; };
 LABEL { NAME "entry_F611"; ADDR $F611; };
 LABEL { NAME "entry_F613"; ADDR $F613; };
 LABEL { NAME "entry_F617"; ADDR $F617; };
