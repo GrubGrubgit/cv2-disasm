@@ -61,6 +61,7 @@ LABEL { NAME "entry_8449"; ADDR $8449; };
 LABEL { NAME "entry_845A"; ADDR $845A; };
 LABEL { NAME "entry_8490"; ADDR $8490; };
 LABEL { NAME "entry_84AA"; ADDR $84AA; };
+LABEL { NAME "entry_84AF"; ADDR $84AF; };
 LABEL { NAME "entry_84DE"; ADDR $84DE; };
 LABEL { NAME "entry_84E8"; ADDR $84E8; };
 LABEL { NAME "entry_84F3"; ADDR $84F3; };
