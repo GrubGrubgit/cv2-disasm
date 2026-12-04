@@ -416,6 +416,7 @@ LABEL { NAME "entry_D503"; ADDR $D503; };
 LABEL { NAME "entry_D504"; ADDR $D504; };
 LABEL { NAME "entry_D5D8"; ADDR $D5D8; };
 LABEL { NAME "entry_D603"; ADDR $D603; };
+LABEL { NAME "entry_D604"; ADDR $D604; };
 LABEL { NAME "entry_D619"; ADDR $D619; };
 LABEL { NAME "entry_D623"; ADDR $D623; };
 LABEL { NAME "entry_D664"; ADDR $D664; };
