@@ -8,6 +8,13 @@ if [ -n "$SUFFIX" ]; then SUF="$SUFFIX"; fi
 R="$D/../work/roms-new/cv2-usa.nes"
 if [ -n "$ROM" ]; then R="$ROM"; fi
 W="$D/../work/banks-$SUF"
+# 6502x post-process: jam/ahx/DOP-TOP -> byte-exact .byte, minimal-width
+# abs operands get explicit a: (ca65 canonicalizes some unofficial opcodes,
+# so the raw da65 output would reassemble to different bytes).
+fixup_65x() {
+  if [ "$1" = 7 ]; then BB="C000"; else BB="8000"; fi
+  python3 "$D/tools/fixup_65x.py" "$W/prg${1}_auto.s" "$W/prg${1}.bin" "$BB"
+}
 INFODIR="$D/info"
 if [ "$SUF" != "cv" ]; then INFODIR="$D/info-$SUF"; fi
 mkdir -p "$INFODIR"
@@ -28,7 +35,8 @@ for i in 0 1 2 3 4 5 6; do
   EXCL=""
   python3 "$D/tools/analyze.py" "$W/prg${i}.bin" 8000 $E $EXCL --info "$INFODIR/prg${i}_auto.info" | head -n 1
   da65 --start-addr '$8000' --info "$INFODIR/prg${i}_auto.info" "$W/prg${i}.bin" -o "$W/prg${i}_auto.s"
-  ca65 --cpu 6502 "$W/prg${i}_auto.s" -o "$W/prg${i}_auto.o"
+  fixup_65x "$i"
+  ca65 --cpu 6502x "$W/prg${i}_auto.s" -o "$W/prg${i}_auto.o"
   ld65 -C "$D/cfg/bank8000.cfg" -o "$W/prg${i}_auto.bin" "$W/prg${i}_auto.o"
   cmp "$W/prg${i}_auto.bin" "$W/prg${i}.bin" && echo "PARITY-OK-prg${i}"
 done
@@ -56,7 +64,8 @@ python3 "$D/tools/harvest.py" "$W/prg7.bin" C000 > /dev/null
 E=$(cat "$W/bank7_entries.txt")
 python3 "$D/tools/analyze.py" "$W/prg7.bin" C000 $E --info "$INFODIR/prg7_auto.info" --vword FFFA FFFF | head -n 1
 da65 --start-addr '$C000' --info "$INFODIR/prg7_auto.info" "$W/prg7.bin" -o "$W/prg7_auto.s"
-ca65 --cpu 6502 "$W/prg7_auto.s" -o "$W/prg7_auto.o"
+fixup_65x 7
+ca65 --cpu 6502x "$W/prg7_auto.s" -o "$W/prg7_auto.o"
 ld65 -C "$D/cfg/prg7.cfg" -o "$W/prg7_auto.bin" "$W/prg7_auto.o"
 cmp "$W/prg7_auto.bin" "$W/prg7.bin" && echo "PARITY-OK-prg7"
 echo "== full ROM =="

@@ -151,7 +151,7 @@ def main():
     print("ext:", " ".join("$%04X" % t for t in sorted(ext)[:24]))
     if info:
         f = open(info, "w")
-        print('GLOBAL { CPU "6502"; };', file=f)
+        print('GLOBAL { CPU "6502X"; };', file=f)
         print("SEGMENT { START $%04X; END $%04X; NAME %s; };" % (base, base + len(code) - 1, '"CODE"'), file=f)
         for (i, j) in rs:
             print("RANGE { START $%04X; END $%04X; TYPE Code; };" % (base + i, base + j), file=f)
