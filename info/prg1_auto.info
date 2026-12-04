@@ -150,6 +150,7 @@ LABEL { NAME "entry_8D12"; ADDR $8D12; };
 LABEL { NAME "entry_8D76"; ADDR $8D76; };
 LABEL { NAME "entry_8E0E"; ADDR $8E0E; };
 LABEL { NAME "entry_8EE2"; ADDR $8EE2; };
+LABEL { NAME "entry_8EF4"; ADDR $8EF4; };
 LABEL { NAME "entry_8F0B"; ADDR $8F0B; };
 LABEL { NAME "entry_8F36"; ADDR $8F36; };
 LABEL { NAME "entry_8F50"; ADDR $8F50; };
