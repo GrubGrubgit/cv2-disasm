@@ -70,7 +70,7 @@ static int strobe;
 static int watch_lo, watch_hi, watch_on;
 static int tape_fr[65536];
 static uint8_t tape_mk[65536];
-static int tape_n; static int nmi_fr = 0;
+static int tape_n; static int nmi_fr = 0; static int vbl_flag = 0; static int nmi_pending = 0;
 static FILE *edge_out;
 static int edge_mode;
 static FILE *ram_out;
@@ -97,7 +97,7 @@ static uint8_t mem_rd(uint16_t a) {
     if (r == 2) {
       uint8_t v = 0;
       { uint64_t _fc = cycles % (uint64_t)CYCLES_PER_FRAME;
-      if (in_vblank()) { v |= 0x80; }
+      if (vbl_flag) { v |= 0x80; } vbl_flag = 0;
       if ((reg2001 & 0x18) && (_fc >= (uint64_t)SPRITE0_CYCLE)) { v |= 0x40; } }
       ppu_latch = 0;
       sc_latch = 0;
@@ -165,7 +165,7 @@ static void mem_wr(uint16_t a, uint8_t v) {
   if (a < 0x2000) { ram[a & 0x7FF] = v; return; }
   if (a < 0x4000) {
     int r = a & 7;
-    if (r == 0) reg2000 = v;
+    if (r == 0) { reg2000 = v; if ((v & 0x80) && vbl_flag) nmi_pending = 1; }
     else if (r == 1) reg2001 = v;
     else if (r == 3) oam_addr = v;
     else if (r == 4) oam[oam_addr++] = v;
@@ -565,8 +565,8 @@ int main(int argc, char **argv) {
       last_pc = PC;
     }
     {
-      int vb = in_vblank();
-      if (vb && !last_vb && (reg2000 & 0x80)) {
+      int vb = in_vblank(); if (vb && !last_vb) vbl_flag = 1; if (!vb) vbl_flag = 0;
+      if ((vb && !last_vb && (reg2000 & 0x80)) || nmi_pending) { nmi_pending = 0;
         { uint16_t ipc = PC; push((PC >> 8) & 0xFF); push(PC & 0xFF); push(P | 0x20); if (esp < 512) { eshadow[esp] = PC; eshadow_plus[esp] = 0; esp++; } P |= 0x04; PC = mem_rd(0xFFFA) | ((uint16_t)mem_rd(0xFFFB) << 8); edge(7, ipc, PC); }
         nmi_fr = (int)(cycles / CYCLES_PER_FRAME); nmi_count++;
         cycles += 7;
