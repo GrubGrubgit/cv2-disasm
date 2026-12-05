@@ -213,6 +213,7 @@ LABEL { NAME "entry_C54B"; ADDR $C54B; };
 LABEL { NAME "entry_C564"; ADDR $C564; };
 LABEL { NAME "entry_C578"; ADDR $C578; };
 LABEL { NAME "entry_C595"; ADDR $C595; };
+LABEL { NAME "entry_C5A1"; ADDR $C5A1; };
 LABEL { NAME "entry_C5BB"; ADDR $C5BB; };
 LABEL { NAME "entry_C5D9"; ADDR $C5D9; };
 LABEL { NAME "entry_C5E3"; ADDR $C5E3; };
