@@ -302,6 +302,7 @@ LABEL { NAME "entry_CD38"; ADDR $CD38; };
 LABEL { NAME "entry_CD3D"; ADDR $CD3D; };
 LABEL { NAME "entry_CD42"; ADDR $CD42; };
 LABEL { NAME "entry_CD47"; ADDR $CD47; };
+LABEL { NAME "entry_CD7C"; ADDR $CD7C; };
 LABEL { NAME "entry_CDA0"; ADDR $CDA0; };
 LABEL { NAME "entry_CDAE"; ADDR $CDAE; };
 LABEL { NAME "entry_CDB1"; ADDR $CDB1; };
